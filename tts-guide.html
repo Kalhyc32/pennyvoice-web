@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Penny — návod na Google Cloud Text-to-Speech klíč</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+    --warn: #FFB454;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .panel-warn { border-color: rgba(255, 180, 84, 0.35); }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); font-size: 13.5px; }
+  .panel li { margin-bottom: 8px; }
+  .panel a { color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: krok; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: krok;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 28px;
+  }
+  ol.steps > li::before {
+    content: counter(krok);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps p { margin: 2px 0 0; }
+  ol.steps img {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 8px 0 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Jak získat Google Cloud Text-to-Speech klíč</h1>
+  <p class="subtitle" id="subtitle">Krok za krokem, se skutečnými snímky obrazovky - klidně si tuhle stránku otevři vedle Google Cloud Console a postupuj podle ní.</p>
+
+  <div class="panel panel-warn">
+    <div class="panel-title" id="panelTitle">
+      <span>&#9432;</span><span id="panelTitleText">Než začneš</span>
+    </div>
+    <ul id="panelList"></ul>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="notice" id="transferNotice"></div>
+
+  <a class="cta" id="transferCta" href="/transfer.html">Přenést klíč do telefonu &rarr;</a>
+
+  <footer id="footer">
+    Penny je nezávislý osobní projekt. Kontakt: <a href="mailto:info@pennyvoice.com">info@pennyvoice.com</a>
+  </footer>
+</div>
+
+<script>
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const IMG = 'tts-guide/';
+
+const T = {
+  cs: {
+    pageTitle: 'Penny — návod na Google Cloud Text-to-Speech klíč',
+    h1: 'Jak získat Google Cloud Text-to-Speech klíč',
+    subtitle: 'Krok za krokem, se skutečnými snímky obrazovky - klidně si tuhle stránku otevři vedle Google Cloud Console a postupuj podle ní.',
+    panelTitle: 'Než začneš',
+    panelList: [
+      'Tenhle klíč appka Penny nepotřebuje k fungování - bez něj mluví vestavěným (síťovým) hlasem Androidu, zdarma a bez nastavování. Tohle je jen pro ještě kvalitnější hlas.',
+      'Google chce propojenou kartu i pro bezplatné množství (1 milion znaků měsíčně zdarma) - k automatickému účtování bez upozornění ale nedochází, celý proces to i sám opakovaně připomíná.',
+      'Celé se to dá v pohodě zvládnout přímo na telefonu - fakturační krok je jen o něco delší, žádný počítač není potřeba.',
+    ],
+    steps: [
+      { text: 'Otevři <a href="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com" target="_blank" rel="noreferrer">Text-to-Speech API</a> a přihlas se svým Google účtem.', img: '01.png' },
+      { text: 'Klikni na ikonu ☰ vlevo nahoře a pak na "Select a project" nahoře v nabídce.', img: '02.png' },
+      { text: 'V okně pro výběr projektu přepni na záložku "All", ať Google Cloud ukáže úplně všechny tvoje projekty, ne jen nedávné.', img: '03.png' },
+      { text: 'Pokud jsi na stejném účtu už zakládal/a Gemini klíč, uvidíš tam i projekt "Penny" (ten stejný) - klikni na něj. Žádný "Penny" tam není? Klikni "New project" vpravo nahoře, pojmenuj ho (klidně "Penny") a potvrď "Create".', img: '04.png' },
+      { text: 'Vrátíš se na stránku Text-to-Speech API - klikni "Enable".', img: '05.png' },
+      { text: 'U nového projektu skoro jistě vyžádá fakturaci - objeví se "Billing required", klikni "Enable billing".', img: '06.png' },
+      { text: 'Nabídne "Create billing account" (nemáš-li žádný účet ve správě, rovnou ho tu založíš) - klikni na to.', img: '07.png' },
+      { text: 'Vyber zemi, odsouhlas podmínky a klikni "Agree & continue".', img: '08.png' },
+      { text: 'Google rovnou uklidňuje: "Don\'t worry, this trial is still free" - neúčtuje, dokud sám/sama ručně nezapneš plný placený účet. Klikni "Add name and address".', img: '09.png' },
+      { text: 'Vyplň jméno a adresu ("Individual" jako typ profilu stačí) a klikni "Save".', img: '10.png' },
+      { text: 'U "Payment method" klikni "Add payment method".', img: '11.png' },
+      { text: 'Klikni "Add credit or debit card".', img: '12.png' },
+      { text: 'Vyplň údaje karty (vyžaduje všechny) a klikni "Save card".', img: '13.png' },
+      { text: 'Ukáže shrnutí - klikni "Start free" úplně dole.', img: '14.png' },
+      { text: 'Vyzve "Verify that it\'s you" - klikni "Continue", otevře se nové okno na ověření karty (typicky kód od appky banky).', img: '15.png' },
+      { text: 'Vrátíš se zpátky na stránku Text-to-Speech API - klikni "Enable" ještě jednou.', img: '16.png' },
+      { text: 'Potvrdí "Status: Enabled" - API je zapnuté. Nabízí tu rovnou i tlačítko "Create credentials", to ale nepoužívej (vede na jiný, matoucí postup) - pokračuj podle dalšího kroku.', img: '17.png' },
+      { text: 'Klikni ☰ vlevo nahoře → "APIs and services" → "Credentials".', img: '18.png' },
+      { text: 'Na mobilu je tlačítko na vytvoření klíče schované - klikni na tři tečky (svislé, malé) vpravo nahoře vedle "Credentials", pak na "+ Create credentials".', img: '19.png' },
+      { text: 'Z nabídky zvol "API key" (ne "OAuth client ID" ani "Service account" - Penny potřebuje ten nejjednodušší typ).', img: '20.png' },
+      { text: 'Pojmenuj klíč (cokoli, např. "TTS API key"). U "Select API restrictions" zvol "Cloud Text-to-Speech API" a potvrď "OK". U "Application restrictions" nech "None". Klikni "Create".', img: '21.png' },
+      { text: 'Klíč se zobrazí rovnou - zkopíruj ho ikonou vedle něj.', img: '22.png' },
+    ],
+    transferNotice: 'Klíč máš zkopírovaný - teď ho appce Penny buď vlož rovnou na telefonu (Menu → API klíče), nebo ho odsud přenes přes QR kód:',
+    transferCta: 'Přenést klíč do telefonu →',
+    footer: 'Penny je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Penny — Google Cloud Text-to-Speech key guide',
+    h1: 'How to get a Google Cloud Text-to-Speech key',
+    subtitle: 'Step by step, with real screenshots - keep this page open next to Google Cloud Console and follow along.',
+    panelTitle: 'Before you start',
+    panelList: [
+      "Penny doesn't need this key to work - without it, Penny speaks with Android's built-in (network) voice, free and with no setup. This is only for an even better voice.",
+      "Google wants a linked card even for the free allowance (1 million characters a month free) - it won't auto-charge without warning, and the process itself reassures you of this repeatedly.",
+      'The whole thing works fine straight on your phone - the billing step is just a bit longer, no computer needed.',
+    ],
+    steps: [
+      { text: 'Open the <a href="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com" target="_blank" rel="noreferrer">Text-to-Speech API</a> page and sign in with your Google account.', img: '01.png' },
+      { text: 'Tap the ☰ icon top-left, then "Select a project" at the top of the menu.', img: '02.png' },
+      { text: 'In the project picker, switch to the "All" tab so Google Cloud shows every one of your projects, not just recent ones.', img: '03.png' },
+      { text: 'If you already made a Gemini key on this account, you\'ll see a "Penny" project there too (the same one) - tap it. No "Penny" project? Tap "New project" top-right, name it (e.g. "Penny") and confirm "Create".', img: '04.png' },
+      { text: 'You\'re back on the Text-to-Speech API page - tap "Enable".', img: '05.png' },
+      { text: 'For a new project, Google Cloud will almost certainly ask for billing first - a "Billing required" box appears, tap "Enable billing".', img: '06.png' },
+      { text: 'Google offers "Create billing account" (if you don\'t already manage one, this creates it) - tap it.', img: '07.png' },
+      { text: 'Pick your country, agree to the terms and tap "Agree & continue".', img: '08.png' },
+      { text: 'Google reassures you right there: "Don\'t worry, this trial is still free" - nothing gets charged unless you manually activate a full paid account. Tap "Add name and address".', img: '09.png' },
+      { text: 'Fill in your name and address ("Individual" as the profile type is fine) and tap "Save".', img: '10.png' },
+      { text: 'Under "Payment method" tap "Add payment method".', img: '11.png' },
+      { text: 'Tap "Add credit or debit card".', img: '12.png' },
+      { text: 'Fill in the card details (all fields required) and tap "Save card".', img: '13.png' },
+      { text: 'Google shows a summary - tap "Start free" at the bottom.', img: '14.png' },
+      { text: 'Google asks you to "Verify that it\'s you" - tap "Continue", it opens a new window to verify your card (typically a code from your bank\'s app).', img: '15.png' },
+      { text: 'You\'re back on the Text-to-Speech API page - tap "Enable" once more.', img: '16.png' },
+      { text: 'You\'ll see "Status: Enabled" - the API is on. There\'s a "Create credentials" button right here too, but don\'t use it (it leads down a different, more confusing path) - continue with the next step instead.', img: '17.png' },
+      { text: 'Tap ☰ top-left → "APIs and services" → "Credentials".', img: '18.png' },
+      { text: 'On mobile, Google hides the create-key button - tap the small three-dot icon top-right next to "Credentials", then "+ Create credentials".', img: '19.png' },
+      { text: 'From the menu pick "API key" (not "OAuth client ID" or "Service account" - Penny needs the simplest type).', img: '20.png' },
+      { text: 'Name the key (anything, e.g. "TTS API key"). Under "Select API restrictions" pick "Cloud Text-to-Speech API" and confirm "OK". Under "Application restrictions" leave "None". Tap "Create".', img: '21.png' },
+      { text: 'The key is shown right away - copy it with the icon next to it.', img: '22.png' },
+    ],
+    transferNotice: 'Key copied - now either paste it straight into Penny on your phone (Menu → API keys), or transfer it from here with a QR code:',
+    transferCta: 'Transfer the key to your phone →',
+    footer: 'Penny is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('panelTitleText').textContent = t.panelTitle;
+document.getElementById('panelList').innerHTML =
+  t.panelList.map((s) => '<li>' + s + '</li>').join('');
+document.getElementById('steps').innerHTML = t.steps
+  .map((k) => '<li><p>' + k.text + '</p><img src="' + IMG + k.img + '" alt=""></li>')
+  .join('');
+document.getElementById('transferNotice').textContent = t.transferNotice;
+document.getElementById('transferCta').textContent = t.transferCta;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@pennyvoice.com">info@pennyvoice.com</a>';
+</script>
+</body>
+</html>

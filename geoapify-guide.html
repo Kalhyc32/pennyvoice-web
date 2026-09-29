@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Penny — návod na Geoapify API klíč</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+    --warn: #FFB454;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .panel-warn { border-color: rgba(255, 180, 84, 0.35); }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); font-size: 13.5px; }
+  .panel li { margin-bottom: 8px; }
+  .panel a { color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: krok; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: krok;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 28px;
+  }
+  ol.steps > li::before {
+    content: counter(krok);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps p { margin: 2px 0 0; }
+  ol.steps img {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 8px 0 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Jak získat Geoapify API klíč</h1>
+  <p class="subtitle" id="subtitle">Krok za krokem, se skutečnými snímky obrazovky - klidně si tuhle stránku otevři vedle Geoapify a postupuj podle ní.</p>
+
+  <div class="panel panel-warn">
+    <div class="panel-title" id="panelTitle">
+      <span>&#9432;</span><span id="panelTitleText">Než začneš</span>
+    </div>
+    <ul id="panelList"></ul>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="notice" id="transferNotice"></div>
+
+  <a class="cta" id="transferCta" href="/transfer.html">Přenést klíč do telefonu &rarr;</a>
+
+  <footer id="footer">
+    Penny je nezávislý osobní projekt. Kontakt: <a href="mailto:info@pennyvoice.com">info@pennyvoice.com</a>
+  </footer>
+</div>
+
+<script>
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const IMG = 'geoapify-guide/';
+
+const T = {
+  cs: {
+    pageTitle: 'Penny — návod na Geoapify API klíč',
+    h1: 'Jak získat Geoapify API klíč',
+    subtitle: 'Krok za krokem, se skutečnými snímky obrazovky - klidně si tuhle stránku otevři vedle Geoapify a postupuj podle ní.',
+    panelTitle: 'Než začneš',
+    panelList: [
+      'Klíč si vytvoříš na svůj VLASTNÍ účet u Geoapify - souhlasíš tím s jejich podmínkami, ne podmínkami appky Penny.',
+      'Geoapify má bezplatnou úroveň, která appce Penny bohatě stačí - až 3 000 požadavků denně, žádná karta, žádné placení.',
+      'Funguje to celé v pohodě přímo na telefonu, žádný počítač není potřeba.',
+    ],
+    steps: [
+      { text: 'Otevři <a href="https://myprojects.geoapify.com/" target="_blank" rel="noreferrer">myprojects.geoapify.com</a> - otevře se přihlašovací stránka. Nejrychlejší je "Sign in with Google" (žádný ověřovací e-mail navíc) - karta ani platba se nikde nevyžadují. Nechceš propojovat Google účet? Zvol místo toho "Create an account" a zaregistruj se e-mailem a heslem.', img: '01.png' },
+      { text: 'Přistaneš na stránce "Projects" - klikni na "Create project".', img: '02.png' },
+      { text: 'Pojmenuj projekt (klidně třeba "Penny") a potvrď "OK".', img: '03.png' },
+      { text: 'Přesměruje tě to na "API keys" stránku projektu, kde už najdeš hotový vygenerovaný klíč - zkopíruj ho ikonou vedle něj.', img: '04.png' },
+    ],
+    transferNotice: 'Klíč máš zkopírovaný - teď ho appce Penny buď vlož rovnou na telefonu (Menu → API klíče), nebo ho odsud přenes přes QR kód:',
+    transferCta: 'Přenést klíč do telefonu →',
+    footer: 'Penny je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Penny — Geoapify API key guide',
+    h1: 'How to get a Geoapify API key',
+    subtitle: 'Step by step, with real screenshots - keep this page open next to Geoapify and follow along.',
+    panelTitle: 'Before you start',
+    panelList: [
+      "You'll create the key on your OWN Geoapify account - you're agreeing to their terms, not Penny's.",
+      'Geoapify has a free tier that\'s plenty for Penny - up to 3,000 requests a day, no card, no billing.',
+      "The whole thing works fine straight on your phone, no computer needed.",
+    ],
+    steps: [
+      { text: 'Open <a href="https://myprojects.geoapify.com/" target="_blank" rel="noreferrer">myprojects.geoapify.com</a> - a sign-in page opens. The fastest option is "Sign in with Google" (no extra verification email) - no card or payment is asked for anywhere. Don\'t want to link your Google account? Pick "Create an account" instead and sign up with an email and password.', img: '01.png' },
+      { text: 'You land on the "Projects" page - click "Create project".', img: '02.png' },
+      { text: 'Name the project (e.g. "Penny") and confirm "OK".', img: '03.png' },
+      { text: 'You\'re redirected to the project\'s "API keys" page, where a key is already generated for you - copy it with the icon next to it.', img: '04.png' },
+    ],
+    transferNotice: 'Key copied - now either paste it straight into Penny on your phone (Menu → API keys), or transfer it from here with a QR code:',
+    transferCta: 'Transfer the key to your phone →',
+    footer: 'Penny is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('panelTitleText').textContent = t.panelTitle;
+document.getElementById('panelList').innerHTML =
+  t.panelList.map((s) => '<li>' + s + '</li>').join('');
+document.getElementById('steps').innerHTML = t.steps
+  .map((k) => '<li><p>' + k.text + '</p><img src="' + IMG + k.img + '" alt=""></li>')
+  .join('');
+document.getElementById('transferNotice').textContent = t.transferNotice;
+document.getElementById('transferCta').textContent = t.transferCta;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@pennyvoice.com">info@pennyvoice.com</a>';
+</script>
+</body>
+</html>

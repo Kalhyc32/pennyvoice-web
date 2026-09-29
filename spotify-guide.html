@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="pageTitle">Penny — návod na Spotify Client ID</title>
+<style>
+  :root {
+    --accent: #5B7CFA;
+    --bg: #07080C;
+    --bg-card: #12151F;
+    --bg-input: #171B28;
+    --text: #F2F3F7;
+    --text-muted: #9AA0B4;
+    --border: #23273A;
+    --good: #2DD4A7;
+    --warn: #FFB454;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 24px; font-size: 15px; }
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .panel-warn { border-color: rgba(255, 180, 84, 0.35); }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--warn);
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-muted); font-size: 13.5px; }
+  .panel li { margin-bottom: 8px; }
+  .panel a { color: var(--accent); }
+  .copyrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .copyrow button {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  ol.steps { list-style: none; counter-reset: krok; margin: 0; padding: 0; }
+  ol.steps > li {
+    counter-increment: krok;
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 28px;
+  }
+  ol.steps > li::before {
+    content: counter(krok);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(91, 124, 250, 0.15);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.steps p { margin: 2px 0 0; }
+  ol.steps img {
+    display: block;
+    max-width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notice {
+    background: rgba(45, 212, 167, 0.1);
+    border: 1px solid rgba(45, 212, 167, 0.3);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    margin: 8px 0 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  footer { margin-top: 40px; font-size: 13px; color: var(--text-muted); text-align: center; }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="h1">Jak získat Spotify Client ID</h1>
+  <p class="subtitle" id="subtitle">Krok za krokem, se skutečnými snímky obrazovky - klidně si tuhle stránku otevři vedle Spotify a postupuj podle ní.</p>
+
+  <div class="panel panel-warn">
+    <div class="panel-title" id="panelTitle">
+      <span>&#9432;</span><span id="panelTitleText">Než začneš</span>
+    </div>
+    <ul id="panelList"></ul>
+  </div>
+
+  <ol class="steps" id="steps"></ol>
+
+  <div class="notice" id="transferNotice"></div>
+
+  <a class="cta" id="transferCta" href="/transfer.html">Přenést klíč do telefonu &rarr;</a>
+
+  <footer id="footer">
+    Penny je nezávislý osobní projekt. Kontakt: <a href="mailto:info@pennyvoice.com">info@pennyvoice.com</a>
+  </footer>
+</div>
+
+<script>
+const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
+document.documentElement.lang = jazyk;
+
+const IMG = 'spotify-guide/';
+
+const T = {
+  cs: {
+    pageTitle: 'Penny — návod na Spotify Client ID',
+    h1: 'Jak získat Spotify Client ID',
+    subtitle: 'Krok za krokem, se skutečnými snímky obrazovky - klidně si tuhle stránku otevři vedle Spotify a postupuj podle ní.',
+    panelTitle: 'Než začneš',
+    panelList: [
+      'Vyžaduje Spotify účet s Premium.',
+      'App status appky zůstane "Development mode" - to je v pořádku, appka jako majitel/majitelka appky jsi vždy automaticky autorizovaný/á.',
+      'Appky ve vývojářském režimu mají od února 2026 limit 5 povolených uživatelů - stačí i s rezervou pro rodinu/kamarády.',
+    ],
+    steps: [
+      { text: 'Otevři <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">developer.spotify.com/dashboard</a> a přihlas se Spotify účtem (musí mít Premium).', img: '02.png' },
+      { text: 'Po přihlášení appka/Spotify zůstane na stejné úvodní nabídce - klikni na "Dashboard".', img: '03.png' },
+      { text: 'Klikni na tlačítko "Create app".', img: '04.png' },
+      { text: 'Spotify otevře jeden formulář se vším najednou. Do "App name" a "App description" napiš cokoli (klidně "Penny").', img: '05.png' },
+      { text: 'Do "Redirect URI" vlož PŘESNĚ text níž (na znak přesně) a klikni "Add":', img: '06.png', copy: 'penny://spotify-auth' },
+      { text: 'Níž u "Which API/SDKs are you planning to use?" zaškrtni "Web API". Zaškrtni i souhlas s podmínkami dole a klikni "Save".', img: '06.png' },
+      { text: 'Přistaneš na stránce appky rovnou se záložkou "Basic Information" - "Client ID" už je vidět nahoře, zkopíruj ho (ikona dvou čtverečků).', img: '07.png' },
+      { text: 'Nahoře klikni na záložku "User Management" a přidej e-maily Spotify účtů, které budou appku Penny používat.' },
+    ],
+    transferNotice: 'Client ID máš zkopírované - teď ho appce Penny buď vlož rovnou na telefonu (Menu → API klíče), nebo ho odsud přenes přes QR kód:',
+    transferCta: 'Přenést klíč do telefonu →',
+    footer: 'Penny je nezávislý osobní projekt. Kontakt: ',
+  },
+  en: {
+    pageTitle: 'Penny — Spotify Client ID guide',
+    h1: 'How to get a Spotify Client ID',
+    subtitle: 'Step by step, with real screenshots - keep this page open next to Spotify and follow along.',
+    panelTitle: 'Before you start',
+    panelList: [
+      'Requires a Spotify account with Premium.',
+      'The app status stays "Development mode" - that\'s fine, as the app\'s owner you\'re always automatically authorized.',
+      'Apps in development mode have a limit of 5 allowed users since February 2026 - plenty for family/friends too.',
+    ],
+    steps: [
+      { text: 'Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">developer.spotify.com/dashboard</a> and sign in with your Spotify account (must have Premium).', img: '02.png' },
+      { text: 'After signing in, Spotify stays on the same landing menu - tap "Dashboard".', img: '03.png' },
+      { text: 'Tap the "Create app" button.', img: '04.png' },
+      { text: 'Spotify opens one form with everything at once. Type anything into "App name" and "App description" (e.g. "Penny").', img: '05.png' },
+      { text: 'Paste the text below into "Redirect URI" EXACTLY (character for character) and click "Add":', img: '06.png', copy: 'penny://spotify-auth' },
+      { text: 'Further down under "Which API/SDKs are you planning to use?" check "Web API". Also check the terms-agreement box at the bottom and click "Save".', img: '06.png' },
+      { text: 'You land on the app\'s page, already on the "Basic Information" tab - the "Client ID" is right there at the top, copy it (the two-squares icon).', img: '07.png' },
+      { text: 'Tap the "User Management" tab up top and add the emails of the Spotify accounts that will use Penny.' },
+    ],
+    transferNotice: 'Client ID copied - now either paste it straight into Penny on your phone (Menu → API keys), or transfer it from here with a QR code:',
+    transferCta: 'Transfer the key to your phone →',
+    footer: 'Penny is an independent personal project. Contact: ',
+  },
+};
+const t = T[jazyk];
+
+document.title = t.pageTitle;
+document.getElementById('h1').textContent = t.h1;
+document.getElementById('subtitle').textContent = t.subtitle;
+document.getElementById('panelTitleText').textContent = t.panelTitle;
+document.getElementById('panelList').innerHTML =
+  t.panelList.map((s) => '<li>' + s + '</li>').join('');
+document.getElementById('steps').innerHTML = t.steps
+  .map((k) => {
+    let html = '<li><p>' + k.text + '</p>';
+    if (k.copy) {
+      html += '<div class="copyrow"><span>' + k.copy + '</span>'
+        + '<button onclick="navigator.clipboard.writeText(\'' + k.copy + '\')">'
+        + (jazyk === 'cs' ? 'Kopírovat' : 'Copy') + '</button></div>';
+    }
+    if (k.img) html += '<img src="' + IMG + k.img + '" alt="">';
+    return html + '</li>';
+  })
+  .join('');
+document.getElementById('transferNotice').textContent = t.transferNotice;
+document.getElementById('transferCta').textContent = t.transferCta;
+document.getElementById('footer').innerHTML =
+  t.footer + '<a href="mailto:info@pennyvoice.com">info@pennyvoice.com</a>';
+</script>
+</body>
+</html>
