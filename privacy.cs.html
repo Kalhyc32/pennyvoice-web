@@ -57,7 +57,7 @@
     <a class="lang" href="privacy.html">English version</a>
   </div>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Poslední aktualizace: 9. září 2026</p>
+  <p class="updated">Poslední aktualizace: 30. září 2026</p>
 
   <p>
     Penny je osobní, nezávislá hlasová asistentka. Tahle stránka vysvětluje,
@@ -162,6 +162,20 @@
     appka volá jen kvůli odpovědi na tenhle jeden dotaz.
   </p>
 
+  <h2>Diagnostika pádů appky (Firebase Crashlytics)</h2>
+  <p>
+    Appka používá Firebase Crashlytics k automatickému zachycení a
+    nahlášení pádů a chyb, aby se daly najít a opravit. Posílá se
+    výhradně technický obsah: typ výjimky a stack trace, plus základní
+    informace o zařízení (model telefonu, verze Androidu, verze appky).
+    Crashlytics nikdy nedostane obsah tvé konverzace, události v
+    kalendáři, poznámky, zprávy ani nic dalšího z appčina vlastního
+    podrobného logu aktivit - to zůstává jen v telefonu (a jen když si
+    výslovně vyžádáš zálohu, i na tvém vlastním Google Disku), bez ohledu
+    na to, jestli k pádu dojde. Crashlytics provozuje Google/Firebase
+    podle vlastních zásad ochrany soukromí.
+  </p>
+
   <h2>Předávání dat mimo EU</h2>
   <p>
     Rozpoznávání řeči, odpovědi Gemini a hlasový výstup appka zajišťuje
@@ -187,6 +201,21 @@
     Pokud si s něčím z tohohle nevíš rady, napiš na e-mail níž. Máš také
     právo podat stížnost u dozorového úřadu — v České republice je to
     <a href="https://www.uoou.cz" target="_blank" rel="noopener">Úřad pro ochranu osobních údajů</a>.
+  </p>
+
+  <h2>Spolehlivost a automatizované akce</h2>
+  <p>
+    Appka se při porozumění a vyřízení tvých požadavků spoléhá na
+    rozpoznávání řeči a AI (Google Gemini) a může tvým jménem spouštět
+    automatizované akce - budíky, časovače, připomínky, záznamy v
+    kalendáři, navigaci a další. Stejně jako u každého softwaru se občas
+    může stát, že se to nepovede: appka může povel špatně pochopit, síť
+    nebo služba třetí strany může být nedostupná, nebo appce v tom zabrání
+    chyba v kódu (například budík nezazvoní). Appka je poskytována "tak,
+    jak je", bez záruky, že se každá automatizovaná akce vždy povede, a
+    vývojář neodpovídá za důsledky selhané nebo nesprávně provedené
+    automatizované akce. U čehokoliv časově kritického nebo důležitého si
+    výsledek vždy ověř sám/sama, nespoléhej se výhradně na appku.
   </p>
 
   <div class="card">
