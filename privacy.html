@@ -57,13 +57,29 @@
     <a class="lang" href="privacy.cs.html">Česká verze</a>
   </div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: September 30, 2026</p>
+  <p class="updated">Last updated: November 19, 2026</p>
 
   <p>
     Penny is a personal, independent voice assistant app. This page explains
     what data the app accesses, why, and what happens to it. Penny is built
-    around one rule: it only ever acts when you directly ask it to — nothing
-    runs, listens further, or sends data anywhere on its own initiative.
+    around one rule: it acts when you ask it to, or at a moment you set up
+    yourself (for example a short overview when your phone connects to your
+    car, a reminder or an alarm). You can switch these off in Penny's menu or
+    cancel them at any time. Nothing else runs, listens further or sends data
+    on Penny's own initiative.
+  </p>
+
+  <h2>Your own keys</h2>
+  <p>
+    In the version from Google Play, Penny works with your own Google Gemini
+    API key, and optionally with your own keys for the Google Cloud voice
+    (Text-to-Speech), Geoapify and Spotify. Requests that need these services
+    are sent directly from your phone to the provider under your key, and the
+    provider's terms for that key apply. Under the Gemini API terms, Google may
+    use content sent with an unpaid (free tier) key to improve its products,
+    and human reviewers may read it; with a paid key (billing enabled) it does
+    not. Your keys are stored encrypted on your device and are never sent to
+    the developer.
   </p>
 
   <h2>Who operates Penny</h2>
@@ -90,7 +106,7 @@
     <li><strong>Calendar events</strong> — to read your schedule and set entries when you ask it to, e.g. "what's on my calendar tomorrow."</li>
     <li><strong>List of your calendars</strong> — so Penny can also check schedules on calendars shared with you (e.g. a family calendar), not just your own primary one. Penny only reads this list to know where to look for events — it doesn't change which calendars you have or their sharing settings.</li>
     <li><strong>Google Tasks</strong> — to save voice notes and manage a shopping list you dictate.</li>
-    <li><strong>Drive (app-created files only)</strong> — Penny can only see and manage files it creates itself, never any other file in your Drive. This is used solely to optionally upload a diagnostic log when you ask for one.</li>
+    <li><strong>Drive (app-created files only)</strong> — Penny can only see and manage files it creates itself, never any other file in your Drive. It is used for thoughts you ask Penny to save, a backup of your "where things are" notes, and a diagnostic log when you ask for one.</li>
   </ul>
   <p>Penny never requests broader access to your Google account than this.</p>
 
@@ -103,11 +119,15 @@
 
   <h2>Data on your device</h2>
   <ul>
-    <li><strong>Microphone</strong> — a small on-device model listens locally for the wake phrase. Nothing is sent anywhere until the wake phrase is detected or you press to talk — at that point, your speech is sent to cloud services (Google Speech-to-Text and Gemini) to be understood and answered.</li>
-    <li><strong>Contacts</strong> — read on your device only, to match a spoken name to a phone number when you ask to call or text someone. Contact data is never uploaded anywhere.</li>
-    <li><strong>Location</strong> — used only to provide directions when you ask for navigation.</li>
-    <li><strong>Camera</strong> — used only when you explicitly ask Penny to look at something. The photo is sent once to Google Gemini for an answer and is not stored by the app afterward.</li>
-    <li><strong>Notifications</strong> — Penny can read your notifications aloud, but strictly only when you ask it to. It never reads, stores, or acts on notification content on its own.</li>
+    <li><strong>Microphone</strong> — a small on-device model listens locally for the wake phrase; your voice print (if you enable speaker verification) also stays on the device. After the wake phrase, or when you tap to talk, your speech goes to the speech recognition service of your phone (on most phones provided by Google, which may process it on the device or on its servers under Google's terms). Penny itself does not record, store or send audio. Only the recognized text of your request is sent to Gemini to be understood and answered.</li>
+    <li><strong>Contacts</strong> — your contact list is read on your device to match a spoken name to a number and is not uploaded. When a request involves a contact ("text Anna"), the name and the details needed for that request can be part of the text sent to Gemini.</li>
+    <li><strong>Call log and SMS</strong> — only if you make Penny your default digital assistant. Penny reads the call log on your device to answer questions like "Who called me?", and sends a text message only when you ask for it and confirm it; without confirmation nothing is sent. Names and numbers you ask about can be part of the text sent to Gemini. The call log and your messages are not uploaded anywhere else.</li>
+    <li><strong>Location</strong> — used when you ask for something that needs it: directions, weather "here", places nearby, "where am I", your parking spot, or when to leave for an event in your calendar. For these requests your position is sent to Geoapify (addresses and routes), Open-Meteo (weather, pollen and air quality) or Gemini (questions about places), only as part of that request.</li>
+    <li><strong>Camera</strong> — used only when you explicitly ask Penny to look at something, or to scan a QR code with a key (read on the device). A photo is sent once to Gemini for an answer and is not stored by the app.</li>
+    <li><strong>Screen</strong> — when you ask "What's on my screen?", Android asks for your consent every time; Penny then takes a single screenshot, sends it to Gemini to answer and does not store it. There is no continuous recording or streaming.</li>
+    <li><strong>Notifications and messages</strong> — Penny reads your notifications aloud, summarizes messages or e-mails, or replies to them only when you ask. The text of the messages you ask about is then sent to Gemini. Penny never reads, stores or acts on notification content on its own.</li>
+    <li><strong>Calendars on your phone</strong> — Penny can read and add events in the calendars stored on your phone, not only in Google Calendar. Event titles and times relevant to your question can be sent to Gemini.</li>
+    <li><strong>Sharing to Penny</strong> — text, an image or a PDF you share to Penny from another app is sent to Gemini together with your request.</li>
   </ul>
 
   <h2>Where things are stored</h2>
@@ -139,19 +159,34 @@
     Sign-in tokens and app preferences stay on your device until you
     disconnect the app or uninstall it. Penny also gradually builds a
     short list of facts about you (e.g. names of people close to you,
-    preferences) to help it answer more accurately - this also stays on
-    your device only. Diagnostic logs that Penny backs up to your own
+    preferences) to answer more accurately. The list is stored on your
+    device; facts related to a request are sent to Gemini together with
+    it. Diagnostic logs that Penny backs up to your own
     Drive at your request are not removed by the app itself - they stay
     there until you delete them.
   </p>
 
+  <h2>Backup file</h2>
+  <p>
+    In Menu → Data backup you can save Penny's data (memory, places, settings
+    and similar) to a file. The file is encrypted with a password you choose
+    (AES-256-GCM) and is saved only where you choose. API keys, sign-ins and
+    permissions are not included. The developer never receives it, and
+    without the password nobody can open it.
+  </p>
+
   <h2>Third-party processing</h2>
   <p>
-    To understand and respond to what you say, your requests are sent to
-    Google's Gemini API. Speech recognition and voice output use Google Cloud's
-    speech APIs. These providers process the request text/audio needed to
-    answer you; Penny does not share your data with advertisers, data brokers,
-    or anyone else, and nothing is sold.
+    To understand and answer you, the text of your request (and, when needed,
+    the items described above) is sent to Google's Gemini API. Depending on
+    what you ask and which keys you add, Penny also uses: the speech
+    recognition service of your phone, Google Cloud Text-to-Speech (optional
+    voice; otherwise your phone's own voice is used), Geoapify (places,
+    addresses and routes), Open-Meteo (weather, pollen, air quality; no
+    account), Spotify (playback control), and public news feeds you choose
+    (download only). Each provider processes only what is needed for your
+    request under its own terms. Penny does not share your data with
+    advertisers, data brokers or anyone else, and nothing is sold.
   </p>
   <p>
     <strong>Limited Use compliance:</strong> Penny's use and transfer of

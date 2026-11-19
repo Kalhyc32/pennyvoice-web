@@ -57,13 +57,29 @@
     <a class="lang" href="privacy.html">English version</a>
   </div>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Poslední aktualizace: 30. září 2026</p>
+  <p class="updated">Poslední aktualizace: 19. listopadu 2026</p>
 
   <p>
     Penny je osobní, nezávislá hlasová asistentka. Tahle stránka vysvětluje,
     k jakým datům appka přistupuje, proč, a co se s nimi děje. Penny funguje
-    na jednom pravidle: jedná pouze tehdy, když ji o to přímo požádáš —
-    nic neběží, neposlouchá dál ani nikam nic neposílá z vlastní iniciativy.
+    na jednom pravidle: jedná, když ji o to požádáš, nebo ve chvíli, kterou
+    si sám nastavíš (třeba krátký přehled po připojení telefonu k autu,
+    připomenutí nebo budík). Tyto věci jde kdykoli vypnout v menu Penny nebo
+    zrušit. Nic jiného z vlastní iniciativy Penny nespouští, dál neposlouchá
+    ani neposílá.
+  </p>
+
+  <h2>Vlastní klíče</h2>
+  <p>
+    Ve verzi z Google Play pracuje Penny s tvým vlastním klíčem Google Gemini
+    API a volitelně i s tvými klíči pro hlas Google Cloud (Text-to-Speech),
+    Geoapify a Spotify. Požadavky, které tyto služby potřebují, jdou přímo
+    z telefonu k poskytovateli pod tvým klíčem a platí pro ně podmínky
+    poskytovatele. Podle podmínek Gemini API smí Google obsah poslaný
+    s bezplatným klíčem (bez fakturace) používat ke zlepšování svých služeb
+    a mohou ho číst lidští posuzovatelé, s placeným klíčem (zapnutá
+    fakturace) ne. Klíče jsou v telefonu uložené šifrovaně a vývojáři se
+    nikdy neposílají.
   </p>
 
   <h2>Kdo appku provozuje</h2>
@@ -88,7 +104,7 @@
     <li><strong>Události v kalendáři</strong> — aby ti přečetla program a založila záznam, když o to požádáš, např. "co mám zítra v kalendáři."</li>
     <li><strong>Seznam tvých kalendářů</strong> — aby appka mohla zkontrolovat i program na kalendářích, které s tebou někdo sdílí (např. rodinný kalendář), ne jen na tvém hlavním. Appka tenhle seznam jen čte, aby věděla, kde hledat události — nijak neupravuje, jaké kalendáře máš, ani jejich nastavení sdílení.</li>
     <li><strong>Google Úkoly</strong> — pro ukládání hlasových poznámek a nákupního seznamu, který nadiktuješ.</li>
-    <li><strong>Disk (jen soubory vytvořené appkou)</strong> — appka vidí a spravuje pouze soubory, které sama vytvořila, nikdy žádný jiný soubor na tvém Disku. Používá se výhradně pro volitelné nahrání diagnostického logu, když o to požádáš.</li>
+    <li><strong>Disk (jen soubory vytvořené appkou)</strong> — Penny vidí a spravuje jen soubory, které sama vytvořila, nikdy jiné soubory na tvém Disku. Používá ho na myšlenky, které jí nadiktuješ, na zálohu poznámek „kde co je“ a na diagnostický log, když o něj požádáš.</li>
   </ul>
   <p>Penny nikdy nežádá širší přístup k tvému Google účtu, než tohle.</p>
 
@@ -102,11 +118,15 @@
 
   <h2>Data v telefonu</h2>
   <ul>
-    <li><strong>Mikrofon</strong> — malý model přímo v telefonu naslouchá lokálně budicímu slovu. Nic se nikam neposílá, dokud appka budicí slovo nerozpozná nebo dokud nestiskneš tlačítko pro mluvení — teprve pak appka řeč pošle do cloudových služeb (Google rozpoznávání řeči a Gemini), aby jí porozuměla a odpověděla.</li>
-    <li><strong>Kontakty</strong> — čtené jen přímo v telefonu, aby appka spárovala vyřčené jméno s telefonním číslem, když ji požádáš o zavolání nebo SMS. Kontakty appka nikam nenahrává.</li>
-    <li><strong>Poloha</strong> — použitá jen pro navigaci, o kterou požádáš.</li>
-    <li><strong>Kamera</strong> — použitá jen když appku výslovně požádáš, ať se na něco podívá. Fotka se jednorázově pošle do Google Gemini kvůli odpovědi a appka ji dál neukládá.</li>
-    <li><strong>Oznámení</strong> — appka umí oznámení přečíst nahlas, ale výhradně na tvé přímé vyžádání. Sama od sebe obsah oznámení nikdy nečte, neukládá ani na jeho základě nejedná.</li>
+    <li><strong>Mikrofon</strong> — malý model v telefonu poslouchá jen budicí frázi, otisk hlasu (když zapneš ověření hlasu) zůstává taky v telefonu. Po budicí frázi nebo klepnutí dostane řeč služba rozpoznávání řeči v telefonu (na většině telefonů od Googlu, která ji podle svých podmínek zpracuje v telefonu nebo na svých serverech). Penny sama zvuk nenahrává, neukládá ani neposílá. Do Gemini jde jen rozpoznaný text požadavku.</li>
+    <li><strong>Kontakty</strong> — seznam kontaktů se čte v telefonu kvůli přiřazení jména k číslu a nikam se nenahrává. Když se požadavek týká kontaktu („napiš Anně“), jméno a údaje potřebné k požadavku můžou být součástí textu pro Gemini.</li>
+    <li><strong>Výpis hovorů a SMS</strong> — jen když Penny nastavíš jako výchozího digitálního asistenta. Výpis hovorů Penny čte v telefonu kvůli otázkám jako „Kdo mi volal?“ a SMS pošle jen na tvůj pokyn a po tvém potvrzení, bez potvrzení nic neodejde. Jména a čísla, na která se ptáš, můžou být součástí textu pro Gemini. Výpis hovorů ani zprávy se jinam nenahrávají.</li>
+    <li><strong>Poloha</strong> — jen u požadavků, které ji potřebují: navigace, počasí „tady“, místa v okolí, „kde jsem“, zaparkované auto a kdy vyrazit na událost z kalendáře. Poloha přitom jde do Geoapify (adresy a trasy), Open-Meteo (počasí, pyl, ovzduší) nebo Gemini (otázky na místa), jen jako součást daného požadavku.</li>
+    <li><strong>Fotoaparát</strong> — jen když Penny výslovně požádáš, ať se na něco podívá, nebo k načtení QR kódu s klíčem (čte se v telefonu). Fotka jde jednou do Gemini kvůli odpovědi a appka ji neukládá.</li>
+    <li><strong>Obrazovka</strong> — na otázku „Co mám na obrazovce?“ se Android pokaždé zeptá na souhlas, Penny pak udělá jeden snímek, pošle ho do Gemini kvůli odpovědi a neuloží ho. Žádný průběžný záznam ani přenos.</li>
+    <li><strong>Oznámení a zprávy</strong> — Penny čte oznámení nahlas, shrnuje zprávy a e-maily nebo na ně odpovídá jen na tvůj pokyn. Text zpráv, na které se ptáš, pak jde do Gemini. Sama od sebe obsah oznámení nečte, neukládá ani na něj nereaguje.</li>
+    <li><strong>Kalendáře v telefonu</strong> — Penny umí číst a přidávat události v kalendářích uložených v telefonu, nejen v Kalendáři Google. Názvy a časy událostí, které se týkají tvé otázky, můžou jít do Gemini.</li>
+    <li><strong>Sdílení do Penny</strong> — text, obrázek nebo PDF, které Penny nasdílíš z jiné aplikace, jde do Gemini spolu s tvým požadavkem.</li>
   </ul>
 
   <h2>Kde se co ukládá</h2>
@@ -136,20 +156,35 @@
   <h2>Jak dlouho appka data uchovává</h2>
   <p>
     Přihlašovací tokeny a nastavení appky zůstávají v telefonu, dokud
-    appku neodpojíš nebo neodinstaluješ. Appka si navíc postupně buduje
-    krátký seznam faktů o tobě (např. jména blízkých, preference), který
-    jí pomáhá odpovídat trefněji — i ten zůstává jen v telefonu. Diagnostické
+    appku neodpojíš nebo neodinstaluješ. Penny si postupně vytváří krátký
+    seznam faktů o tobě (třeba jména blízkých, oblíbené věci), aby odpovídala
+    přesněji. Seznam je uložený v telefonu, fakta související s požadavkem
+    jdou spolu s ním do Gemini. Diagnostické
     logy, které appka na tvou žádost zálohuje na tvůj vlastní Disk, appka
     sama neodstraňuje — zůstávají tam, dokud je nesmažeš ty.
   </p>
 
+  <h2>Záloha do souboru</h2>
+  <p>
+    V Menu → Záloha dat můžeš data Penny (paměť, místa, nastavení a podobně)
+    uložit do souboru. Soubor je šifrovaný heslem, které si zvolíš
+    (AES-256-GCM), a uloží se jen tam, kam ho uložíš. Klíče API, přihlášení
+    a oprávnění v něm nejsou. Vývojář ho nikdy nedostane a bez hesla ho nikdo
+    neotevře.
+  </p>
+
   <h2>Zpracování třetími stranami</h2>
   <p>
-    Aby appka porozuměla tomu, co říkáš, a odpověděla, posílá tvůj dotaz do
-    Google Gemini API. Rozpoznávání řeči a hlasový výstup používají cloudové
-    služby Google. Tihle poskytovatelé zpracují jen text/zvuk potřebný
-    k odpovědi — appka data nesdílí s inzerenty, obchodníky s daty ani nikým
-    jiným, a nic neprodává.
+    Aby ti Penny rozuměla a odpověděla, jde text požadavku (a když je
+    potřeba, i věci popsané výš) do Google Gemini API. Podle toho, na co se
+    ptáš a jaké klíče přidáš, Penny používá i: službu rozpoznávání řeči
+    v telefonu, Google Cloud Text-to-Speech (volitelný hlas, jinak hlas
+    telefonu), Geoapify (místa, adresy a trasy), Open-Meteo (počasí, pyl,
+    ovzduší, bez účtu), Spotify (ovládání přehrávání) a veřejné zpravodajské
+    kanály, které si vybereš (jen stahování). Každý poskytovatel zpracuje
+    jen to, co je k požadavku potřeba, podle svých podmínek. Penny data
+    nesdílí s inzerenty, obchodníky s daty ani s nikým dalším a nic
+    neprodává.
   </p>
   <p>
     <strong>Soulad s "Limited Use":</strong> appka data získaná z Google
