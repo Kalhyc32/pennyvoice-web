@@ -98,7 +98,7 @@
     <div>
       <label for="typ" id="typLabel">Co to je</label>
       <select id="typ">
-        <option value="google_maps">Google Maps API klíč</option>
+        <option value="geoapify">Geoapify API klíč</option>
         <option value="google_tts">Google Cloud Text-to-Speech klíč</option>
         <option value="gemini">Gemini API klíč</option>
         <option value="spotify">Spotify Client ID</option>
@@ -132,7 +132,7 @@
 // mimo ČR/SK, viz project_penny_future_ideas). Appka QR PAYLOAD (typ/klíč)
 // zůstává vždy stejný bez ohledu na jazyk stránky - appka Penny (viz
 // qr_sken_obrazovka.dart) čte jen pevné anglické identifikátory
-// ('gemini', 'google_maps'...), nikdy zobrazený text.
+// ('gemini', 'geoapify'...), nikdy zobrazený text.
 const jazyk = (navigator.language || '').toLowerCase().startsWith('cs') ? 'cs' : 'en';
 document.documentElement.lang = jazyk;
 
@@ -144,7 +144,7 @@ const T = {
     notice: 'Nic neodchází — stránka to jen vykreslí jako obrázek přímo v tvém prohlížeči. Nic se neposílá na žádný server, nic se neukládá.',
     typLabel: 'Co to je',
     typy: {
-      google_maps: 'Google Maps API klíč',
+      geoapify: 'Geoapify API klíč',
       google_tts: 'Google Cloud Text-to-Speech klíč',
       gemini: 'Gemini API klíč',
       spotify: 'Spotify Client ID',
@@ -169,7 +169,7 @@ const T = {
     notice: "Nothing leaves this page — it's drawn as an image right in your browser. Nothing is sent to any server, nothing is stored.",
     typLabel: 'What this is',
     typy: {
-      google_maps: 'Google Maps API key',
+      geoapify: 'Geoapify API key',
       google_tts: 'Google Cloud Text-to-Speech key',
       gemini: 'Gemini API key',
       spotify: 'Spotify Client ID',
